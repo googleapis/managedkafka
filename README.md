@@ -48,6 +48,8 @@ kafka-auth-local-server/kafka_gcp_credentials_server.py
 ```
 It should print a line like `Serving on localhost:14293. This is not accessible outside of the current machine.`
 
+The server only answers OAuth client credentials token requests (`POST /` with `grant_type=client_credentials`) addressed to `localhost:14293`, which is what the Kafka client configurations below send. To additionally require a shared secret, start the server with `GOOGLE_MANAGED_KAFKA_AUTH_LOCAL_SERVER_CLIENT_SECRET` set and use the same value as the client secret in your Kafka client configuration (`clientSecret` for Java, `sasl.oauthbearer.client.secret` for librdkafka based clients).
+
 3. Configure your client to authenticate against the server
 
 For Java, you'll use the following authentication client properties:
