@@ -19,6 +19,8 @@ Inside kafka-java-auth, you'll find an implementation of Kafka's [AuthenticateCa
 Follow these two steps below to get your client setup.
 
 1. The library is available on Maven. Find instructions on how to add it to your project, tailored to your specific build system, [here](https://central.sonatype.com/artifact/com.google.cloud.hosted.kafka/managed-kafka-auth-login-handler).
+   - **Maven / Gradle applications:** Declare your own `org.apache.kafka:kafka-clients` dependency (and `io.confluent:kafka-schema-registry-client` if using Schema Registry), as those host dependencies have `provided` scope starting in `1.1.0` to avoid shadowing your Kafka client version (compatible with Apache Kafka 3.7+ and 4.3+).
+   - **Kafka CLI tools and drop-in classpaths:** Download the self-contained shaded `managed-kafka-auth-login-handler-<version>-all.jar` from [GitHub Releases](https://github.com/googleapis/managedkafka/releases) (or Maven Central with the `all` classifier) and place it in `$KAFKA_HOME/libs/` so it does not collide with Kafka's own dependencies.
 
 2. Configure your Kafka client, including the following client authentication properties.
 ```
